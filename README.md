@@ -2,7 +2,7 @@
 
 Промо-ролик для [FormulaVoy.cc](https://formulavoy.cc).
 
-- `formulavoy-promo.mp4` — моушн-реклама, 19 сек, 1920×1080, 30 fps
+- `source/formulavoy-promo.mp4` — моушн-реклама, 19 сек, 1920×1080, 30 fps
 - `install-agentrouter-responses-fix.tar.gz` — архив с `install-agentrouter-responses-fix.js`
 - `source/` — исходник ролика: анимация в `index.html`, рендер кадров через Playwright
 
