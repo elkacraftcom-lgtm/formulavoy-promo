@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&subset=cyrillic,latin&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#0b0c0f;font-family:Manrope,sans-serif;color:#fff}
+#bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#2a0d10 0%,#111214 45%,#08090b 100%)}
+#grid{position:absolute;inset:-200px;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:80px 80px}
+#bar{position:absolute;top:0;left:0;right:0;height:8px;background:linear-gradient(90deg,#ff0000,#cc0000,#ff4444,#ff0000);background-size:200% 100%}
+.scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0}
+.ring{position:absolute;left:50%;top:50%;border:3px solid #ff2a2a;border-radius:50%;transform:translate(-50%,-50%)}
+.logo{width:260px;height:260px;border-radius:56px;background:#1c1f33;display:flex;align-items:center;justify-content:center;box-shadow:0 30px 120px rgba(255,0,0,.35)}
+.logo .c{width:190px;height:190px;border-radius:50%;background:#4a1520;display:flex;align-items:center;justify-content:center}
+.logo .t{width:0;height:0;border-top:56px solid transparent;border-bottom:56px solid transparent;border-left:96px solid #ff0000;margin-left:20px}
+.word{font-weight:800;font-size:150px;letter-spacing:-4px}
+.word b{color:#ff1a1a}
+.kicker{font-weight:700;font-size:34px;letter-spacing:10px;text-transform:uppercase;color:#ff4d4d}
+.title{font-weight:800;font-size:120px;letter-spacing:-3px;line-height:1}
+.sub{font-weight:500;font-size:40px;color:#b9bcc6}
+.col{display:flex;flex-direction:column;gap:26px}
+.card{position:absolute;width:420px;height:236px;border-radius:24px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.card .pl{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px;border-radius:50%;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
+.card .pl i{border-top:18px solid transparent;border-bottom:18px solid transparent;border-left:30px solid #fff;margin-left:8px}
+.card .dur{position:absolute;right:14px;bottom:14px;background:rgba(0,0,0,.7);padding:4px 10px;border-radius:8px;font-weight:700;font-size:22px}
+.prog{position:absolute;left:0;bottom:0;height:6px;background:#ff1a1a}
+.live{display:inline-flex;align-items:center;gap:14px;background:#ff0000;padding:12px 26px;border-radius:14px;font-weight:800;font-size:44px;letter-spacing:3px}
+.dot{width:20px;height:20px;border-radius:50%;background:#fff}
+.screen{width:880px;height:495px;border-radius:30px;background:linear-gradient(135deg,#3b1d6e,#b3123a 60%,#ff6a3d);position:relative;overflow:hidden;box-shadow:0 30px 100px rgba(255,0,0,.25)}
+.chat{position:absolute;right:-330px;top:0;width:300px;height:495px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px}
+.msg{background:#1b1d24;border-radius:16px;padding:12px 16px;font-size:22px;font-weight:500}
+.msg b{color:#ff5a5a}
+.shield{width:300px;height:360px}
+.bubble{background:#1b1d24;border:1px solid #2c2f3a;border-radius:28px;padding:30px 38px;font-size:46px;font-weight:500;max-width:1100px}
+.bubble.me{background:#ff1a1a;border:none;align-self:flex-end}
+.chip{display:inline-flex;align-items:center;gap:18px;background:#1b1d24;border:2px solid #2c2f3a;border-radius:999px;padding:24px 44px;font-size:52px;font-weight:800}
+.cta{display:inline-block;background:#ff0000;border-radius:999px;padding:30px 70px;font-size:56px;font-weight:800;box-shadow:0 20px 80px rgba(255,0,0,.5)}
+#flash{position:absolute;inset:0;background:#ff1a1a;opacity:0;pointer-events:none}
+</style></head><body>
+<div id="bg"></div><div id="grid"></div><div id="bar"></div>
+
+<!-- 1 intro -->
+<div class="scene" id="s1">
+  <div class="ring" id="r1"></div><div class="ring" id="r2"></div><div class="ring" id="r3"></div>
+  <div class="col" style="align-items:center;gap:40px">
+    <div class="logo" id="logo1"><div class="c"><div class="t"></div></div></div>
+    <div class="word" id="word1">Formula<b>Voy</b></div>
+  </div>
+</div>
+
+<!-- 2 video -->
+<div class="scene" id="s2">
+  <div id="cards"></div>
+  <div class="col" style="position:absolute;left:140px;top:340px" id="t2">
+    <div class="kicker">01 · Видео</div>
+    <div class="title">Смотри<br>всё, что<br>вдохновляет</div>
+  </div>
+</div>
+
+<!-- 3 streams -->
+<div class="scene" id="s3">
+  <div style="display:flex;align-items:center;gap:90px">
+    <div class="col" id="t3" style="width:620px">
+      <div class="kicker">02 · Стримы</div>
+      <div class="title">Прямой<br>эфир</div>
+      <div class="sub">Запускай трансляции<br>и смотри вживую</div>
+    </div>
+    <div class="screen" id="scr">
+      <div style="position:absolute;left:30px;top:30px" class="live" id="live"><span class="dot" id="ldot"></span>LIVE</div>
+      <div style="position:absolute;right:30px;top:36px;background:rgba(0,0,0,.5);padding:10px 22px;border-radius:12px;font-weight:800;font-size:34px" id="viewers">👁 0</div>
+      <div class="chat" id="chat"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 4 vpn -->
+<div class="scene" id="s4">
+  <div style="display:flex;align-items:center;gap:120px">
+    <svg class="shield" id="shield" viewBox="0 0 100 120">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3b3b"/><stop offset="1" stop-color="#8a0010"/></linearGradient></defs>
+      <path d="M50 4 L92 20 V58 C92 86 72 106 50 116 C28 106 8 86 8 58 V20 Z" fill="url(#g)"/>
+      <path id="check" d="M30 60 L45 75 L72 45" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="70" stroke-dashoffset="70"/>
+    </svg>
+    <div class="col" id="t4">
+      <div class="kicker">03 · VPN</div>
+      <div class="title">Встроенный<br>VPN</div>
+      <div class="sub">Смотри без границ —<br>в один клик</div>
+    </div>
+  </div>
+</div>
+
+<!-- 5 ai -->
+<div class="scene" id="s5">
+  <div class="col" style="width:1300px;gap:34px">
+    <div class="kicker" id="k5">04 · ИИ</div>
+    <div class="bubble me" id="q5">Найди что-нибудь про космос 🚀</div>
+    <div class="bubble" id="a5"><span id="a5t"></span><span id="caret" style="color:#ff4d4d">▍</span></div>
+  </div>
+</div>
+
+<!-- 6 more -->
+<div class="scene" id="s6">
+  <div class="col" style="align-items:center;gap:50px">
+    <div class="title" id="t6">И это ещё не всё</div>
+    <div style="display:flex;gap:30px" id="chips">
+      <div class="chip">⚡ Shorts</div><div class="chip">📚 Книги</div><div class="chip">💬 Сообщество</div>
+    </div>
+  </div>
+</div>
+
+<!-- 7 outro -->
+<div class="scene" id="s7">
+  <div class="ring" id="r7"></div>
+  <div class="col" style="align-items:center;gap:36px">
+    <div class="logo" id="logo7" style="width:200px;height:200px;border-radius:44px"><div class="c" style="width:146px;height:146px"><div class="t" style="border-top-width:43px;border-bottom-width:43px;border-left-width:74px;margin-left:16px"></div></div></div>
+    <div class="word" id="word7" style="font-size:130px">Formula<b>Voy</b></div>
+    <div class="sub" id="tag7" style="font-size:46px">Твой мир историй</div>
+    <div class="cta" id="cta7">formulavoy.cc</div>
+  </div>
+</div>
+<div id="flash"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eb=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+function vis(id,t,a,b,f=.35){const o=Math.min(p(t,a,a+f),1-p(t,b-f,b));$(id).style.opacity=o;return o}
+
+// cards
+const grads=["#ff5f6d,#ffc371","#4e54c8,#8f94fb","#11998e,#38ef7d","#fc466b,#3f5efb","#f7971e,#ffd200","#8e2de2,#4a00e0","#00c6ff,#0072ff","#ee0979,#ff6a00","#43cea2,#185a9d"];
+const durs=["12:04","8:31","24:10","3:47","15:22","6:05","41:13","9:58","2:30"];
+const cards=[];
+for(let i=0;i<9;i++){const d=document.createElement('div');d.className='card';
+ d.style.background=`linear-gradient(135deg,${grads[i]})`;
+ d.innerHTML=`<div class="pl"><i></i></div><div class="dur">${durs[i]}</div><div class="prog" style="width:${20+i*8}%"></div>`;
+ $('cards').appendChild(d);cards.push(d)}
+const msgs=[["Max","🔥🔥🔥"],["Аня","привет из Казани!"],["Gleb","лучший стрим"],["Dima","❤️❤️"],["Kate","го ещё!"],["Ivan","топ контент"]];
+msgs.forEach(([n,m])=>{const d=document.createElement('div');d.className='msg';d.innerHTML=`<b>${n}</b> ${m}`;d.style.opacity=0;$('chat').appendChild(d)});
+const answer="Нашёл 12 видео, 2 стрима в эфире и книгу «Космос» — включаю первое ▶";
+
+window.render=function(t){
+ $('bar').style.backgroundPosition=`${(t/3*200)%200}% 0`;
+ $('grid').style.transform=`translate(${(t*20)%80}px,${(t*20)%80}px)`;
+ // 1 intro 0-2.6
+ vis('s1',t,0,2.6,.3);
+ const lp=eb(p(t,.1,.8));$('logo1').style.transform=`scale(${lp}) rotate(${(1-lp)*-25}deg)`;
+ const wp=eo(p(t,.7,1.4));$('word1').style.opacity=wp;$('word1').style.transform=`translateY(${(1-wp)*60}px)`;
+ [['r1',.3],['r2',.7],['r3',1.1]].forEach(([id,s])=>{const q=p(t,s,s+1.4);$(id).style.width=$(id).style.height=(200+q*1400)+'px';$(id).style.opacity=(1-q)*(q>0?.8:0)});
+ // 2 video 2.6-5.4
+ const o2=vis('s2',t,2.5,5.4,.3);
+ cards.forEach((c,i)=>{const col=i%3,row=Math.floor(i/3);
+  const q=eo(p(t,2.6+i*.07,3.4+i*.07));
+  const x=1010+col*330+(row%2)*60, y=60+row*330+ ( (t-2.6)*-40*(col+1)%1 );
+  c.style.left=x+'px';c.style.top=(y+(1-q)*500)+'px';c.style.opacity=q;
+  c.style.transform=`rotate(${-8+col*2}deg) scale(${.9+.1*q})`;
+  c.querySelector('.prog').style.width=(20+i*8+(t-2.6)*12)+'%'});
+ const q2=eo(p(t,2.8,3.5));$('t2').style.opacity=q2;$('t2').style.transform=`translateX(${(1-q2)*-80}px)`;
+ // 3 streams 5.4-8.2
+ vis('s3',t,5.3,8.2,.3);
+ const q3=eo(p(t,5.4,6.1));$('t3').style.opacity=q3;$('t3').style.transform=`translateX(${(1-q3)*-80}px)`;
+ const s3=eb(p(t,5.5,6.2));$('scr').style.transform=`scale(${.6+.4*s3})`;$('scr').style.opacity=p(t,5.5,5.8);
+ $('ldot').style.opacity=.4+.6*Math.abs(Math.sin(t*5));
+ $('live').style.transform=`scale(${1+.06*Math.abs(Math.sin(t*5))})`;
+ $('viewers').textContent='👁 '+Math.floor(eo(p(t,5.8,7.8))*12480).toLocaleString('ru-RU');
+ $('chat').style.right=(30)+'px';
+ [...$('chat').children].forEach((m,i)=>{const q=eo(p(t,6.1+i*.25,6.4+i*.25));m.style.opacity=q;m.style.transform=`translateX(${(1-q)*60}px)`});
+ // 4 vpn 8.2-11
+ vis('s4',t,8.1,11,.3);
+ const s4=eb(p(t,8.3,9));$('shield').style.transform=`scale(${s4})`;
+ $('check').style.strokeDashoffset=70*(1-eio(p(t,9,9.6)));
+ const q4=eo(p(t,8.6,9.3));$('t4').style.opacity=q4;$('t4').style.transform=`translateX(${(1-q4)*80}px)`;
+ // 5 ai 11-14.2
+ vis('s5',t,10.9,14.2,.3);
+ $('k5').style.opacity=p(t,11,11.3);
+ const qq=eo(p(t,11.2,11.7));$('q5').style.opacity=qq;$('q5').style.transform=`translateY(${(1-qq)*40}px)`;
+ const qa=eo(p(t,11.9,12.3));$('a5').style.opacity=qa;$('a5').style.transform=`translateY(${(1-qa)*40}px)`;
+ $('a5t').textContent=answer.slice(0,Math.floor(p(t,12.1,13.6)*answer.length));
+ $('caret').style.opacity=Math.floor(t*4)%2?1:0;
+ // 6 more 14.2-16
+ vis('s6',t,14.1,16,.25);
+ const q6=eo(p(t,14.2,14.7));$('t6').style.opacity=q6;$('t6').style.transform=`scale(${.85+.15*q6})`;
+ [...$('chips').children].forEach((c,i)=>{const q=eb(p(t,14.5+i*.15,15+i*.15));c.style.opacity=clamp(q);c.style.transform=`translateY(${(1-q)*60}px)`});
+ // 7 outro 16-19
+ vis('s7',t,15.9,19.5,.3);
+ const l7=eb(p(t,16,16.6));$('logo7').style.transform=`scale(${l7})`;
+ const w7=eo(p(t,16.4,17));$('word7').style.opacity=w7;$('word7').style.transform=`translateY(${(1-w7)*40}px)`;
+ $('tag7').style.opacity=eo(p(t,16.8,17.3));
+ const c7=eb(p(t,17.1,17.7));$('cta7').style.transform=`scale(${c7*(1+.03*Math.sin(t*6)*p(t,17.7,18))})`;$('cta7').style.opacity=clamp(c7);
+ const r7=(t-16)%1.4/1.4;$('r7').style.width=$('r7').style.height=(300+r7*1300)+'px';$('r7').style.opacity=t>16?(1-r7)*.5:0;
+ // flashes on cuts
+ let f=0;[2.6,5.4,8.2,11,14.2,16].forEach(c=>{const d=t-c;if(d>-.08&&d<.25)f=Math.max(f,.18*(1-Math.abs(d)/.25))});
+ $('flash').style.opacity=f;
+};
+render(0);
+</script></body></html>
